@@ -1,0 +1,395 @@
+/* -----Main css------ */
+:root {
+  /* ========================================
+     LIGHT THEME
+     Colours used for the main page background,
+     content areas, borders and text.
+  ======================================== */
+
+  --main_background: #FAF8F2;             /* Main website background */
+  --surface: #F0EDE1;        /* Background for cards, menus and content panels */
+  --border: #E2DCCB;         /* Borders and dividers between elements */
+  --text: #1B2B1C;            /* Primary text colour for light backgrounds */
+  --muted: #56665A;           /* Secondary text, descriptions and less prominent content */
+
+
+  /* ========================================
+     BRAND COLOURS
+     Colours used for branding, interactive
+     elements and visual highlights.
+  ======================================== */
+
+  --brand_color: #27492B;         /* Main brand colour: buttons, links and navigation */
+  --brand_hover: #1C371F;   /* Darker primary colour when interactive elements are hovered */
+
+  --accent: #DAA82E;          /* Accent colour for call-to-action buttons and highlights */
+  --accent-hover: #C4931F;    /* Darker accent colour for hover states */
+
+  --trim: #A9512F;            /* Supporting colour for prices, labels and decorative details */
+
+
+  /* ========================================
+     DARK THEME
+     Background and text colours for dark
+     sections such as hero banners and footers.
+  ======================================== */
+
+  --dark: #142416;            /* Main background for dark sections */
+  --dark-surface: #1F3622;    /* Secondary background for cards and panels within dark sections */
+
+  --on-dark: #F5F0E1;         /* Primary text and icons displayed on dark backgrounds */
+  --on-dark-muted: #C8D4C9;   /* Secondary text and descriptions displayed on dark backgrounds */
+}
+
+
+html { scroll-behavior: smooth; }
+#menu { scroll-margin-top: 80px; }
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+
+body {
+  background-color: var(--main_background);
+  color: var(--text);
+  line-height: 1.6;
+  background-image:
+    linear-gradient(rgba(20, 36, 22, 0.85), rgba(20, 36, 22, 0.95)),
+    url('nox.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* .logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-transform: uppercase;
+} */
+
+/* Navigation */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 8%;
+  background: var(--brand_color);
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+nav a {
+  color: var(--on-dark);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* Hero Section */
+.m-slang {
+  padding: 5rem 8%;
+  text-align: center;
+  background: linear-gradient(rgba(20, 36, 22, 0.72), rgba(20, 36, 22, 0.9)),
+              url('hero-kota.jpg') center/cover no-repeat;
+  color: var(--on-dark);
+}
+
+.m-slang h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+
+.m-slang h1 span {
+  color: var(--accent);
+}
+
+.m-slang p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: var(--on-dark-muted);
+  font-size: 1.1rem;
+}
+
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.85rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--dark);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-outline {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--dark);
+}
+
+.btn:focus-visible,
+nav a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+
+
+
+
+/* Menu Section */
+
+.menu-section {
+  padding: 4.5rem 8%;
+  max-width: 750px;
+  width: calc(100% - 2rem);
+  margin: 3rem auto;
+  background: var(--main_background);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.menu-section {
+  padding: 4.5rem 8%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 3rem;
+}
+
+/* Menu: category jump links */
+.menu-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.menu-jump a {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--brand_color);
+  border-radius: 999px;
+  color: var(--brand_color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu-jump a:hover {
+  background: var(--brand_color);
+  color: var(--on-dark);
+}
+
+/* Menu: categories and rows */
+.menu-category {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  scroll-margin-top: 80px;
+}
+
+.menu-category h3 {
+  color: var(--brand_color);
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.4rem;
+}
+
+.menu-note {
+  color: var(--muted);
+  margin: 0.4rem 0 0.5rem;
+}
+
+.menu-list {
+  list-style: none;
+}
+
+.menu-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+ol.menu-list li::before {
+  content: counter(list-item) ".";
+  min-width: 1.5rem;
+  font-weight: 800;
+  color: var(--trim);
+}
+
+.menu-list .items {
+  flex: 1;
+}
+
+.menu-list strong {
+  display: block;
+  color: var(--brand_color);
+}
+
+.menu-list {
+  color: var(--trim);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.price {
+  color: var(--trim);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.menu-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Footer / Contact */
+footer {
+  background: var(--dark);
+  padding: 3.5rem 8% 2rem;
+  border-top: 3px solid var(--accent);
+  margin-top: 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+footer h4 {
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+footer p, footer a {
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+footer a:hover {
+  color: var(--on-dark);
+}
+
+.copyright {
+  text-align: center;
+  color: #8FA391;
+  font-size: 0.85rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--dark-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .menu-card:hover { transform: none; }
+}
+
+
+/* Kota Images */
+
+.kota1, .kota2, .kota3, .kota4, .kota5, .kota6, .kota7, .kota8 {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* Moving photo strip */
+.gallery {
+  overflow: hidden;
+  padding: 2.5rem 0;
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.gallery:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery img {
+  width: 300px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+@keyframes scroll {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+@media (max-width: 600px) {
+  .gallery img { width: 220px; height: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { animation: none; }
+  .gallery { overflow-x: auto; }
+}
